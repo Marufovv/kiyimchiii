@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Kiyimchi — ayollar kiyimlari uchun AI reklama studiyasi" />
+  <title>Kiyimchi — Ayollar uchun AI Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <section id="loginScreen" class="login-screen">
+    <div class="login-visual">
+      <div class="login-brand">
+        <div class="wordmark"><span>Ki</span>yimchi<i>✦</i></div>
+        <p>Faqat ayollar uchun</p>
+      </div>
+      <div class="login-copy">
+        <span class="eyebrow">AI FASHION STUDIO</span>
+        <h1>Kiyim rasmini<br><em>reklamaga aylantiring.</em></h1>
+        <p>Ayollar kiyimini realistik sun’iy modelda, tanlangan studio fonida professional ko‘rinishda yarating.</p>
+      </div>
+      <div class="login-preview">
+        <img src="assets/preview.jpg" alt="Kiyimchi AI natija namunasi" />
+        <div class="preview-note">
+          <span>AI natija</span>
+          <strong>Realistik studio surati</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-form-wrap">
+      <form id="loginForm" class="login-card" novalidate>
+        <div class="mobile-wordmark"><div class="wordmark"><span>Ki</span>yimchi<i>✦</i></div><p>Faqat ayollar uchun</p></div>
+        <span class="eyebrow dark">XUSH KELIBSIZ</span>
+        <h2>Studio paneliga kiring</h2>
+        <p class="login-subtitle">Yopiq demo tizimi. Login va parolingiz bilan kiring.</p>
+
+        <label class="field-label" for="loginInput">Login</label>
+        <div class="input-shell">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></svg>
+          <input id="loginInput" name="login" autocomplete="username" placeholder="Loginni kiriting" required />
+        </div>
+
+        <label class="field-label" for="passwordInput">Parol</label>
+        <div class="input-shell">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <input id="passwordInput" name="password" type="password" autocomplete="current-password" placeholder="Parolni kiriting" required />
+          <button id="togglePassword" type="button" class="text-button">Ko‘rish</button>
+        </div>
+
+        <p id="loginError" class="form-error" hidden>Login yoki parol noto‘g‘ri.</p>
+        <button type="submit" class="primary-button login-button">Panelga kirish <span>→</span></button>
+        <button type="button" id="registerOpenButton" class="secondary-button full-button">Ro‘yxatdan o‘tish uchun so‘rov</button>
+        <p class="login-hint">Admin hisob kirsa avtomatik admin panel ochiladi.</p>
+      </form>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="wordmark"><span>Ki</span>yimchi<i>✦</i></div>
+        <p>Faqat ayollar uchun</p>
+        <button id="closeMenu" class="close-menu" aria-label="Menyuni yopish">×</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Asosiy menyu">
+        <button class="nav-link" data-page="home">
+          <svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3Z"/></svg><span>Bosh sahifa</span>
+        </button>
+        <button class="nav-link active" data-page="studio">
+          <svg viewBox="0 0 24 24"><path d="m12 2 1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></svg><span>AI Studio</span>
+        </button>
+        <button class="nav-link" data-page="products">
+          <svg viewBox="0 0 24 24"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span>Mahsulotlar</span>
+        </button>
+        <button class="nav-link" data-page="projects">
+          <svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3Z"/></svg><span>Loyihalarim</span>
+        </button>
+        <button class="nav-link" data-page="settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></svg><span>Sozlamalar</span>
+        </button>
+        <button id="adminNav" class="nav-link hidden" data-page="admin">
+          <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="M9 12l2 2 4-5"/></svg><span>Admin panel</span>
+        </button>
+      </nav>
+
+      <div class="quality-card">
+        <div class="sparkle">✦</div>
+        <h3>Realistik natija,<br>professional sifat</h3>
+        <p>Kiyimni real ayol modelida, tanlangan studio muhitida ko‘ring.</p>
+        <div class="quality-footer"><span>♡</span> 100% Ayollar uchun</div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <button id="menuButton" class="menu-button" aria-label="Menyuni ochish">☰</button>
+        <div class="topbar-title">
+          <span id="pageEyebrow">KIYIMCHI STUDIO</span>
+          <strong id="topbarTitle">AI Studio</strong>
+        </div>
+        <div class="topbar-actions">
+          <div id="aiStatusPill" class="ai-status-pill offline"><i></i><span>AI offline</span></div><div class="credits"><span>✦</span> Kreditlar: <b id="creditCount">128</b></div>
+          <button class="notification" aria-label="Bildirishnomalar">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+          </button>
+          <div class="profile-menu">
+            <img src="assets/avatar.jpg" alt="Profil" />
+            <span id="profileName">Ozodbek</span>
+            <button id="logoutButton" title="Chiqish">↪</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section id="studioPage" class="page active">
+          <div class="page-heading studio-heading">
+            <div>
+              <div class="title-row"><h1>Ayollar uchun AI Studio</h1><span>Realistik katalog surati</span></div>
+              <p>Avval kiyim rasmini yuklang, keyin model, poza va studioni alohida tanlang. Har bir tanlov o‘ng tomondagi preview’da darhol ko‘rinadi.</p>
+            </div>
+            <div class="studio-steps" aria-label="Ish jarayoni"><span class="active">1 · Kiyim</span><span>2 · Model</span><span>3 · Fon</span><span>4 · Natija</span></div>
+          </div>
+
+          <div class="studio-grid">
+            <section class="control-card">
+              <div class="section-block upload-section">
+                <h2>1. Kiyim rasmini yuklang <span class="info-dot">i</span></h2>
+                <div class="upload-grid">
+                  <label class="upload-card" id="frontCard" data-upload-card>
+                    <span class="upload-title">Old rasmi</span>
+                    <input id="frontInput" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+                    <div class="drop-zone">
+                      <svg viewBox="0 0 24 24"><path d="M16 16l-4-4-4 4M12 12v9"/><path d="M20.4 17.5A5 5 0 0 0 18 8.2 7 7 0 0 0 4.3 10.6 4.5 4.5 0 0 0 5.5 19H8"/></svg>
+                      <strong>Rasmingizni yuklang</strong>
+                      <span>(yoki tortib tashlang)</span>
+                      <small>JPG, PNG · Maks. 10MB</small>
+                    </div>
+                    <img class="upload-preview" id="frontPreview" alt="Old rasm preview" />
+                    <button class="remove-image" type="button" data-remove="front" aria-label="Rasmni o‘chirish">×</button>
+                  </label>
+
+                  <label class="upload-card" id="backCard" data-upload-card>
+                    <span class="upload-title">Orqa rasmi</span>
+                    <input id="backInput" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+                    <div class="drop-zone">
+                      <svg viewBox="0 0 24 24"><path d="M16 16l-4-4-4 4M12 12v9"/><path d="M20.4 17.5A5 5 0 0 0 18 8.2 7 7 0 0 0 4.3 10.6 4.5 4.5 0 0 0 5.5 19H8"/></svg>
+                      <strong>Rasmingizni yuklang</strong>
+                      <span>(yoki tortib tashlang)</span>
+                      <small>JPG, PNG · Maks. 10MB</small>
+                    </div>
+                    <img class="upload-preview" id="backPreview" alt="Orqa rasm preview" />
+                    <button class="remove-image" type="button" data-remove="back" aria-label="Rasmni o‘chirish">×</button>
+                  </label>
+
+                  <label class="upload-card" id="detailCard" data-upload-card>
+                    <span class="upload-title">Detal rasmi <em>(ixtiyoriy)</em></span>
+                    <input id="detailInput" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+                    <div class="drop-zone">
+                      <svg viewBox="0 0 24 24"><path d="M16 16l-4-4-4 4M12 12v9"/><path d="M20.4 17.5A5 5 0 0 0 18 8.2 7 7 0 0 0 4.3 10.6 4.5 4.5 0 0 0 5.5 19H8"/></svg>
+                      <strong>Rasmingizni yuklang</strong>
+                      <span>(yoki tortib tashlang)</span>
+                      <small>JPG, PNG · Maks. 10MB</small>
+                    </div>
+                    <img class="upload-preview" id="detailPreview" alt="Detal rasm preview" />
+                    <button class="remove-image" type="button" data-remove="detail" aria-label="Rasmni o‘chirish">×</button>
+                  </label>
+                </div>
+              </div>
+
+              <div class="section-block">
+                <div class="section-title-row"><h2>2. Modelni tanlang <span class="subtle">(faqat ayollar)</span></h2><small>Yuz va uslub aniq farqlanadi</small></div>
+                <div class="model-grid" id="modelGrid"></div>
+              </div>
+
+              <div class="section-block">
+                <div class="section-title-row"><h2>3. Fon / Studio tanlang</h2><small>Natija muhiti</small></div>
+                <div class="studio-options" id="studioOptions"></div>
+              </div>
+
+              <div class="section-block pose-section">
+                <div class="section-title-row"><h2>4. Model pozasini tanlang</h2><small>6 xil holat</small></div>
+                <div id="poseGrid" class="pose-grid"></div>
+              </div>
+
+              <div class="select-grid">
+                <label><span>5. Kategoriya</span><div class="select-shell"><span>♙</span><select id="categorySelect"><option>Ko‘ylak</option><option>Kofta</option><option>Kostyum</option><option>Shim</option><option>Yubka</option><option>Bosh kiyim</option></select></div></label>
+                <label><span>6. Natija uslubi</span><div class="select-shell"><span>✦</span><select id="styleSelect"><option>Realistik</option><option>Premium reklama</option><option>Minimal katalog</option></select></div></label>
+                <label><span>7. Sifat</span><div class="select-shell"><span>◇</span><select id="qualitySelect"><option>Yuqori</option><option>Tezkor</option><option>Ultra</option></select></div></label>
+              </div>
+
+              <button id="generateButton" class="primary-button generate-button"><span>✦</span> AI bilan yaratish</button>
+            </section>
+
+            <aside class="result-card">
+              <div class="result-header">
+                <div><h2>AI Natija</h2><p id="resultMeta">Malika · Oq studio</p></div>
+                <span id="resultStatus" class="status-badge ready">Yuqori sifat</span>
+              </div>
+
+              <div id="resultFrame" class="result-frame" data-tone="white">
+                <div id="livePreview" class="live-preview">
+                  <div class="preview-model-panel">
+                    <span class="preview-kicker">TANLANGAN MODEL</span>
+                    <img id="previewModelImage" src="assets/model-1.jpg" alt="Tanlangan ayol model" />
+                    <strong id="previewModelName">Malika</strong>
+                  </div>
+                  <div class="preview-guide">
+                    <img id="previewPoseIcon" src="assets/pose-front.svg" alt="Tanlangan poza" />
+                    <span id="previewStudioName">Oq studio</span>
+                    <strong id="previewPoseName">To‘g‘ri turish</strong>
+                    <small>AI yaratganda kiyim shu modelga, shu pozada va tanlangan fonda moslanadi.</small>
+                  </div>
+                </div>
+                <img id="resultImage" class="generated-image hidden" src="assets/preview-result.jpg" alt="AI generatsiya natijasi" />
+                <div id="sourceChip" class="source-chip hidden"><img id="sourceThumb" alt="Yuklangan kiyim" /><span>Yuklangan kiyim</span></div>
+                <div id="generationOverlay" class="generation-overlay hidden">
+                  <div class="spinner"></div>
+                  <strong>AI rasmni tayyorlamoqda</strong>
+                  <span id="progressText">0%</span>
+                  <div class="progress-bar"><i id="progressBar"></i></div>
+                </div>
+              </div>
+
+              <div class="result-info">
+                <div><span>Model</span><strong id="chosenModel">Malika</strong></div>
+                <div><span>Studio</span><strong id="chosenStudio">Oq studio</strong></div>
+                <div><span>Poza</span><strong id="chosenPose">To‘g‘ri turish</strong></div>
+                <div><span>Kategoriya</span><strong id="chosenCategory">Ko‘ylak</strong></div>
+              </div>
+
+              <div class="result-actions">
+                <button id="retryButton" class="secondary-button"><span>↻</span> Qayta yaratish</button>
+                <button id="downloadButton" class="primary-button"><span>↓</span> Yuklab olish</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="homePage" class="page">
+          <div class="simple-page-heading"><span class="eyebrow dark">BOSH SAHIFA</span><h1>Kiyimchi boshqaruv paneli</h1><p>AI Studio’ga tez kirish va oxirgi ishlarni ko‘rish.</p></div>
+          <div class="summary-grid">
+            <article><span>Jami generatsiya</span><strong>18</strong><small>Demo ma’lumot</small></article>
+            <article><span>Tayyor loyihalar</span><strong>7</strong><small>Oxirgi 30 kun</small></article>
+            <article><span>Qolgan kredit</span><strong id="homeCredits">128</strong><small>1 generatsiya = 1 kredit</small></article>
+          </div>
+          <button class="primary-button go-studio">AI Studio’ni ochish →</button>
+        </section>
+
+        <section id="productsPage" class="page">
+          <div class="simple-page-heading"><span class="eyebrow dark">MAHSULOTLAR</span><h1>Yuklangan kiyimlar</h1><p>Hozircha lokal demo ro‘yxati.</p></div>
+          <div id="productList" class="empty-panel"><strong>Mahsulot rasmi hali yuklanmagan</strong><span>AI Studio’da old rasmni yuklaganingizdan keyin shu yerda ko‘rinadi.</span><button class="primary-button go-studio">Rasm yuklash</button></div>
+        </section>
+
+        <section id="projectsPage" class="page">
+          <div class="simple-page-heading"><span class="eyebrow dark">LOYIHALARIM</span><h1>Yaratilgan natijalar</h1><p>Demo generatsiyalar shu yerda saqlanadi.</p></div>
+          <div id="projectGallery" class="project-gallery"></div>
+        </section>
+
+        <section id="settingsPage" class="page">
+          <div class="simple-page-heading"><span class="eyebrow dark">SOZLAMALAR</span><h1>Profil sozlamalari</h1><p>Demo foydalanuvchi ma’lumotlari.</p></div>
+          <div class="settings-card">
+            <label>Ism<input id="nameSetting" readonly /></label>
+            <label>Login<input id="usernameSetting" readonly /></label>
+            <label>Hisob holati<input id="statusSetting" readonly /></label>
+            <label>Generatsiya limiti<input id="limitSetting" readonly /></label><label>Lokal AI holati<input id="aiSetting" readonly value="Tekshirilmoqda" /></label>
+          </div>
+        </section>
+
+        <section id="adminPage" class="page">
+          <div class="simple-page-heading"><span class="eyebrow dark">ADMIN PANEL</span><h1>Foydalanuvchilar va kirish nazorati</h1><p>Loginlar, obuna muddati, bloklash, IP va qurilma jurnali.</p></div>
+          <div id="adminStats" class="summary-grid admin-summary"></div>
+          <div class="admin-toolbar">
+            <button id="newUserButton" class="primary-button">+ Yangi login qo‘shish</button>
+            <label class="toggle-row"><input id="registrationToggle" type="checkbox" /> Ochiq ro‘yxatdan o‘tish</label>
+            <button id="refreshAdminButton" class="secondary-button">↻ Yangilash</button>
+          </div>
+          <div class="admin-tabs">
+            <button class="admin-tab active" data-admin-tab="users">Foydalanuvchilar</button>
+            <button class="admin-tab" data-admin-tab="logs">Kirish jurnali</button>
+            <button class="admin-tab" data-admin-tab="projects">AI loyihalar</button>
+            <button class="admin-tab" data-admin-tab="ai">AI server</button>
+          </div>
+          <div id="adminUsersPanel" class="admin-panel active"><div class="table-wrap"><table><thead><tr><th>Foydalanuvchi</th><th>Holat</th><th>Dostup</th><th>Limit</th><th>Oxirgi kirish</th><th>Amallar</th></tr></thead><tbody id="adminUsersBody"></tbody></table></div></div>
+          <div id="adminLogsPanel" class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Vaqt</th><th>Login</th><th>Natija</th><th>IP manzil</th><th>Qurilma</th><th>Brauzer / OS</th></tr></thead><tbody id="adminLogsBody"></tbody></table></div></div>
+          <div id="adminProjectsPanel" class="admin-panel"><div id="adminProjectsGrid" class="project-gallery"></div></div>
+          <div id="adminAiPanel" class="admin-panel">
+            <div class="ai-admin-grid">
+              <article class="ai-health-card">
+                <div class="ai-health-head"><div><span class="eyebrow dark">LOCAL AI</span><h2>AI server holati</h2></div><button id="refreshAiButton" class="secondary-button">↻ Tekshirish</button></div>
+                <div id="aiHealthDetails" class="ai-health-details"></div>
+                <p class="ai-license-note">CatVTON rejimi notijoriy yopiq sinov uchun. Pullik xizmatga chiqishdan oldin tijoriy litsenziyali model tanlanadi.</p>
+              </article>
+              <article class="ai-library-card"><span class="eyebrow dark">MODEL KUTUBXONASI</span><h2>Qiz · poza · studio bazasi</h2><strong id="modelLibraryCount">0 ta surat</strong><p id="modelLibraryPath">—</p><small>Eng yaxshi natija uchun har bir model, poza va studio kombinatsiyasiga to‘liq gavdali bazaviy surat qo‘shiladi.</small></article>
+            </div>
+            <div class="table-wrap ai-jobs-table"><table><thead><tr><th>Vaqt</th><th>Job</th><th>Holat</th><th>Model / poza</th><th>Studio</th><th>Rejim</th><th>Vaqt</th></tr></thead><tbody id="adminAiJobsBody"></tbody></table></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+  <div id="registerModal" class="modal hidden"><form id="registerForm" class="modal-card"><button type="button" class="modal-close" data-close-modal>×</button><span class="eyebrow dark">RO‘YXATDAN O‘TISH</span><h2>Admin uchun so‘rov yuboring</h2><label>Ism<input id="registerName" required /></label><label>Login<input id="registerUsername" required minlength="4" /></label><label>Parol<input id="registerPassword" type="password" required minlength="6" /></label><p class="modal-note">Hisob avval “kutilmoqda” holatida bo‘ladi. Admin tasdiqlagach kirish mumkin.</p><button class="primary-button" type="submit">So‘rov yuborish</button></form></div>
+  <div id="userModal" class="modal hidden"><form id="userForm" class="modal-card"><button type="button" class="modal-close" data-close-modal>×</button><span class="eyebrow dark">ADMIN</span><h2>Yangi login yaratish</h2><input id="editUserId" type="hidden"/><label>Ism<input id="adminUserName" required /></label><label>Login<input id="adminUsername" required minlength="4" /></label><label>Parol<input id="adminPassword" type="password" minlength="6" /></label><label>Holat<select id="adminUserStatus"><option value="active">Faol</option><option value="pending">Kutilmoqda</option><option value="blocked">Bloklangan</option></select></label><label>Dostup tugash sanasi<input id="adminAccessUntil" type="date" /></label><label>Generatsiya limiti<input id="adminGenerationLimit" type="number" min="0" placeholder="Bo‘sh = cheksiz" /></label><button class="primary-button" type="submit">Saqlash</button></form></div>
+  <div id="passwordModal" class="modal hidden"><form id="passwordForm" class="modal-card"><button type="button" class="modal-close" data-close-modal>×</button><span class="eyebrow dark">PAROLNI YANGILASH</span><h2 id="passwordModalTitle">Yangi parol</h2><input id="passwordUserId" type="hidden"/><label>Yangi parol<input id="newPasswordInput" type="password" required minlength="6" /></label><button class="primary-button" type="submit">Parolni almashtirish</button></form></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

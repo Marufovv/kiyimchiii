@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.local
+.env.production
+uploads/
+outputs/
+temp/
+*.log
+*.sqlite
+*.sqlite3
+data/*.json
+ai-server/venv/
+ai-server/.venv/
+__pycache__/
+*.pyc
+.DS_Store
